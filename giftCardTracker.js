@@ -64,8 +64,8 @@ const updateGCUI = () => {
     };
     if (Object.values(giftCards).length === 0) {
         gCContainer.innerHTML = `
-        <h4>It doesn't look like you have any gift cards saved yet.<h4>
-        <p style="font-weight: 400; text-align: center">Click the '+' button in the bottom corner to add your first gift card.</p>`;
+        <h4 style="text-align: center">It doesn't look like you have any gift cards saved yet.</h4>
+        <p style="text-align: center">Click the '+' button in the bottom corner to add your first gift card.</p>`;
     }
     document.querySelectorAll('.delete-gc').forEach(btn => {
         btn.addEventListener('click', () => {
