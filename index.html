@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Card Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Gift Card Tracker</h1>
+   <div class="button-group">
+    <button id="parent-btn" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>
+    </button>
+    <div id="add-button-container">
+        <button id="add-gift-card" type="button">Add New Gift Card</button>
+        <button id="add-transaction" type="button">Add Transaction</button>
+    </div>
+</div>
+    <dialog closedby="any" id="add-gift-card-dialog">
+        <form method="dialog" id="add-gift-card-form">
+            <label for="gift-card-name-input">Name</label>
+            <input required id="gift-card-name-input" type="text">
+            <label for="gift-card-balance-input">Starting Balance</label>
+            <input id="gift-card-balance-input" required type="number" min="0.01" max="1000000.00" step="0.01"
+                placeholder="0.00">
+            <label for="gift-card-color-input">Color</label>
+            <input id="gift-card-color-input" required type="color" value="#0a255c">
+            <div class="form-button-container">
+                <button type="button" id="close-gift-card-form">Cancel</button>
+                <button type="submit" id="submit-gc">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog closedby="any" id="add-transaction-dialog">
+        <form method="dialog" id="add-transaction-form">
+            <label for="gc-dropdown">Pick a gift card:</label>
+            <select name="gc-dropdown" id="gc-dropdown">
+            </select>
+            <label for="transaction-name-input">Name</label>
+            <input required id="transaction-name-input" type="text">
+            <label for="transaction-amount-input">Transaction Amount</label>
+            <input id="transaction-amount-input" required type="number" min="0.01" max="1000000.00" step="0.01"
+                placeholder="0.00">
+            <label for="transaction-date-input">Date</label>
+            <input id="transaction-date-input" required type="date">
+            <div class="form-button-container">
+                <button type="button" id="close-transaction-form">Cancel</button>
+                <button type="submit" id="submit-transaction">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <div id="gift-card-container">
+        <div class="gift-card">
+            <h3>Name</h3>
+            <div class="color-container">
+                <div class="color"></div>
+                <p>Balance: $<span>Amount</span>
+            </div>
+            </p>
+            <details>
+                <summary>Transactions</summary>
+                <p>Example transaction</p>
+            </details>
+        </div>
+    </div>
+    <script src="giftCardTracker.js"></script>
+</body>
+
+</html>

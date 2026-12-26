@@ -1,0 +1,311 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Poppins, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    color-scheme: light dark;
+    --main-background: white;
+    --background-one: hsl(0, 0%, 97%);
+    --background-two: hsl(0, 0%, 94%);
+    --background-three: hsl(0, 0%, 90%);
+    --text: hsl(0, 0%, 2%);
+    --muted-text: hsl(0, 0%, 20%);
+    --theme: hsl(220, 80%, 20%);
+    --error-red: hsl(340, 100%, 35%);
+    --warning-yellow: hsl(50, 85%, 55%);
+    --confirmation-green: hsl(120, 40%, 50%);
+    --white-on-theme: hsl(0, 0%, 90%);
+}
+
+@media (prefers-color-scheme: dark) {
+    * {
+        --background-one: hsl(0, 0%, 5%);
+        --background-two: hsl(0, 0%, 7%);
+        --background-three: hsl(0, 0%, 11%);
+        --theme: hsl(220, 80%, 40%);
+        --muted-text: hsl(0, 0%, 80%);
+        --text: hsl(0, 0%, 99%);
+    }
+
+
+}
+
+h1 {
+    text-align: center;
+    width: 100%;
+    margin: 50px;
+    color: var(--theme);
+}
+
+.button-group {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+#parent-btn {
+    height: 50px;
+    width: 50px;
+    background-color: var(--theme);
+    fill: var(--white-on-theme);
+    border: none;
+    border-radius: 50px;
+    padding: 5px;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#parent-btn:hover,
+#parent-btn:focus-visible {
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.2),
+        0 4px 6px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+#parent-btn:active {
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+}
+
+#add-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0px;
+    width: 175px;
+    padding-bottom: 8px;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.button-group:hover #add-button-container,
+.button-group:focus-within #add-button-container {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#add-button-container button {
+    white-space: nowrap;
+    border: none;
+    background-color: hsla(from var(--theme) h calc(s - 20) l);
+    color: var(--white-on-theme);
+    height: 50px;
+    font-size: 16px;
+}
+
+#add-button-container button:hover {
+    background-color: hsla(from var(--theme) h calc(s - 20) calc(l + 20))
+}
+
+body {
+    background-color: var(--background-one);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#gift-card-container {
+    background-color: var(--background-two);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(90%, 500px);
+}
+
+.gift-card {
+    width: 90%;
+    background-color: var(--background-three);
+    margin: 16px 32px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.color-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-block: 0 16px;
+
+
+}
+
+.delete-gc {
+    background-color: transparent;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    border: none;
+}
+
+.delete-transaction {
+    background-color: transparent;
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    border: none;
+}
+
+.delete-gc svg {
+    fill: var(--text);
+}
+
+.delete-transaction svg {
+    fill: var(--error-red);
+}
+
+p:has(strong) {
+    color: var(--muted-text) !important;
+    /*Not working?*/
+}
+
+p strong {
+    color: var(--text);
+}
+
+
+
+h3 {
+    width: 80%;
+    text-align: center;
+    text-wrap: balance;
+    margin-block: 16px;
+    font-size: 1.5rem;
+}
+
+.color {
+    width: 15px;
+    height: 15px;
+    border-radius: 15px;
+    background-color: var(--confirmation-green);
+    margin-right: 15px;
+}
+
+summary::marker {
+    content: '+'
+}
+
+details[open] summary::marker {
+    content: '-';
+}
+
+details {
+    margin-bottom: 32px;
+    width: 80%;
+
+}
+
+summary {
+    text-align: center;
+    font-weight: 600;
+}
+
+.transaction {
+    text-align: left;
+    margin-block: 16px;
+    position: relative;
+}
+
+.transaction:not(:last-child) {
+    border-bottom: 1px solid var(--muted-text);
+}
+
+.transaction p {
+    color: var(--muted-text);
+}
+
+button {
+    cursor: pointer;
+
+}
+
+dialog {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(85%, 500px);
+}
+
+dialog:open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+dialog form {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+}
+
+dialog input,
+dialog select {
+    width: 100%;
+    margin-bottom: 16px;
+    margin-top: 2px;
+    font-size: 16px;
+    margin-right: auto;
+    margin-left: auto;
+    border: 1px solid gray;
+}
+
+dialog button {
+    padding: 8px 16px;
+    margin-inline: 8px;
+    font-size: 16px;
+}
+
+dialog button:not([type="submit"]) {
+    background-color: transparent;
+    border: 1px solid gray
+}
+
+dialog button[type="submit"] {
+    background-color: var(--theme);
+    color: var(--white-on-theme);
+    border: none;
+}
+
+.form-button-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+#add-gift-card-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+
+}
